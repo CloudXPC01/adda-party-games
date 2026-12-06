@@ -3,6 +3,8 @@
 Ad-free party games for a group of friends. An installable web app (PWA) for Android and iPhone that works
 offline. One-phone games need no internet; own-phone games use rooms with a 4-letter code.
 
+**▶ Play it: [adda-party-3bfad.web.app](https://adda-party-3bfad.web.app)** (open on your phone, then *Add to Home Screen* or *Install app*)
+
 <p align="center">
   <img src="docs/screenshots/home.png" width="200" alt="Home board with game stickers">
   <img src="docs/screenshots/truth-or-dare.png" width="200" alt="Truth or Dare">
