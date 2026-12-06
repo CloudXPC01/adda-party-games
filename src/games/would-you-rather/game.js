@@ -54,13 +54,6 @@ export function mount(root, ctx) {
   }
   function startHost() { stopHost = ctx.runHost(engine, { options: gameOptions() }); }
 
-  if (online) {
-    if (ctx.isHost) startHost();
-    offs.push(ctx.room.onState((p) => { pub = p; update(); }));
-    offs.push(ctx.room.onPriv((m) => { mine = m; update(); }));
-  } else {
-    startLocal();
-  }
 
   const loop = setInterval(() => {
     if (!alive) return;
@@ -319,6 +312,15 @@ export function mount(root, ctx) {
     stopHost?.();
     doneHandled = false; localPick = null;
     startHost();
+  }
+
+  // Start last: the screen builders above must exist before the first render.
+  if (online) {
+    if (ctx.isHost) startHost();
+    offs.push(ctx.room.onState((p) => { pub = p; update(); }));
+    offs.push(ctx.room.onPriv((m) => { mine = m; update(); }));
+  } else {
+    startLocal();
   }
 
   return () => {

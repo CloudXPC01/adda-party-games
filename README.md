@@ -3,6 +3,18 @@
 Ad-free party games for a group of friends. An installable web app (PWA) for Android and iPhone that works
 offline. One-phone games need no internet; own-phone games use rooms with a 4-letter code.
 
+<p align="center">
+  <img src="docs/screenshots/home.png" width="200" alt="Home board with game stickers">
+  <img src="docs/screenshots/truth-or-dare.png" width="200" alt="Truth or Dare">
+  <img src="docs/screenshots/spin-the-bottle.png" width="200" alt="Spin the Bottle">
+  <img src="docs/screenshots/overload.png" width="200" alt="Overload card game">
+</p>
+<p align="center">
+  <img src="docs/screenshots/would-you-rather.png" width="200" alt="Would You Rather">
+  <img src="docs/screenshots/mafia-setup.png" width="200" alt="Mafia Narrator setup">
+  <img src="docs/screenshots/room.png" width="200" alt="Own-phone room with code and QR">
+</p>
+
 **23 games**, 14 of them playable on everyone's own phone:
 
 | Party | Own phones | Two players & tools |
