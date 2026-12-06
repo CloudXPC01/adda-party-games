@@ -1,0 +1,181 @@
+// Bluff Club questions. Each one has a surprising TRUE answer that fills the blank (___).
+//   q      the question, with exactly one ___
+//   a      the real answer (short; shown as written)
+//   alts   other spellings that also count as the real answer (a player typing one is told to write a fake)
+//   fakes  house fakes: believable but FALSE, used for players who don't write one in time
+// Only stable, light, verifiable facts. When unsure of a fact, leave it out.
+
+export const PACK_LABELS = {
+  india: 'Weird India',
+  odd: 'Odd facts',
+  bollywood: 'Bollywood trivia',
+  food: 'Food',
+  mixed: 'Mixed',
+};
+
+const india = [
+  { q: 'Shani Shingnapur, a village in Maharashtra, is famous because its houses have no ___.', a: 'doors', alts: ['door', 'front doors', 'front door'], fakes: ['mirrors', 'kitchens'] },
+  { q: 'In Kongthong, a village in Meghalaya, every person is given their own ___ that works like a name.', a: 'tune', alts: ['song', 'melody', 'whistle', 'whistled tune', 'lullaby', 'jingle', 'musical tune'], fakes: ['tattoo', 'handshake'] },
+  { q: 'Keibul Lamjao in Manipur is the world’s only floating ___.', a: 'national park', alts: ['park', 'wildlife park'], fakes: ['cricket ground', 'railway station'] },
+  { q: 'India’s only floating ___ is a houseboat on Srinagar’s Dal Lake.', a: 'post office', alts: ['postoffice', 'post-office'], fakes: ['courtroom', 'fire station'] },
+  { q: 'Chandigarh’s Rock Garden was secretly built by Nek Chand, a government ___ inspector.', a: 'road', alts: ['roads', 'pwd', 'public works', 'road transport'], fakes: ['tax', 'food safety'] },
+  { q: 'At the Karni Mata temple in Deshnoke, Rajasthan, about 25,000 ___ are fed and protected.', a: 'rats', alts: ['rat', 'black rats', 'kabbas'], fakes: ['pigeons', 'stray cats'] },
+  { q: 'Bhangarh Fort in Rajasthan is famous as one of India’s most ___ places.', a: 'haunted', alts: ['spooky', 'ghostly', 'cursed', 'scary', 'haunted place'], fakes: ['photographed', 'windy'] },
+  { q: 'Roopkund, a lake high in the Himalayas of Uttarakhand, is nicknamed ___ Lake.', a: 'Skeleton', alts: ['skeletons', 'mystery', 'bones', 'skeleton lake'], fakes: ['Mirror', 'Rainbow'] },
+  { q: 'The Rann of Kutch in Gujarat is one of the largest ___ deserts in the world.', a: 'salt', alts: ['salty', 'white', 'salt marsh'], fakes: ['frozen', 'flower'] },
+  { q: 'On Magnetic Hill near Leh, cars left in neutral seem to roll ___.', a: 'uphill', alts: ['up', 'up the hill', 'upwards', 'up hill', 'upward'], fakes: ['sideways', 'in circles'] },
+  { q: 'Majuli in Assam is one of the world’s largest ___ islands.', a: 'river', alts: ['riverine', 'river island', 'freshwater'], fakes: ['floating', 'tea'] },
+  { q: 'Jatinga, a village in Assam, is known for mysterious mass ___ on dark, misty nights.', a: 'bird suicides', alts: ['bird suicide', 'birds dying', 'bird deaths', 'birds', 'suicides', 'bird crashes', 'birds falling'], fakes: ['bat migrations', 'hailstorms'] },
+  { q: 'Kodinhi, a village in Kerala, has an unusually high number of ___.', a: 'twins', alts: ['twin', 'twin births', 'sets of twins'], fakes: ['left-handed people', 'centenarians'] },
+  { q: 'In 2016, Sikkim became the world’s first fully ___ state.', a: 'organic', alts: ['organic farming', 'organic farming state'], fakes: ['solar-powered', 'cashless'] },
+  { q: 'The Statue of Unity in Gujarat, the tallest statue in the world, shows ___.', a: 'Sardar Vallabhbhai Patel', alts: ['Sardar Patel', 'Vallabhbhai Patel', 'Patel', 'Sardar', 'Vallabh bhai Patel'], fakes: ['Swami Vivekananda', 'Chhatrapati Shivaji'] },
+  { q: 'At Hogenakkal Falls, visitors ride in round boats called ___.', a: 'coracles', alts: ['coracle', 'parisal', 'parisals', 'basket boats', 'basket boat', 'round boats'], fakes: ['kettuvallams', 'dongas'] },
+  { q: 'Lonar Lake in Maharashtra sits in a crater made by a ___.', a: 'meteorite', alts: ['meteor', 'meteorite impact', 'meteor impact', 'asteroid', 'space rock', 'asteroid impact'], fakes: ['volcano', 'mining blast'] },
+  { q: 'Mumbai’s dabbawalas deliver around two lakh ___ every working day.', a: 'lunchboxes', alts: ['lunch boxes', 'lunch box', 'lunchbox', 'tiffins', 'tiffin', 'tiffin boxes', 'tiffin box', 'dabbas', 'dabba', 'lunches', 'lunch', 'home-cooked lunches'], fakes: ['newspapers', 'letters'] },
+  { q: 'One of the world’s highest cricket grounds is in Chail, ___.', a: 'Himachal Pradesh', alts: ['Himachal', 'HP'], fakes: ['Ladakh', 'Sikkim'] },
+  { q: 'Meghalaya’s living root bridges are grown from the roots of ___ trees.', a: 'rubber fig', alts: ['rubber', 'fig', 'ficus', 'ficus elastica', 'rubber figs', 'india rubber'], fakes: ['mango', 'teak'] },
+  { q: 'Every monsoon, the ruined Rosary Church at Shettihalli in Karnataka ___.', a: 'goes underwater', alts: ['underwater', 'under water', 'submerged', 'floods', 'sinks', 'is submerged', 'gets submerged', 'goes under water', 'disappears underwater'], fakes: ['fills with fireflies', 'is visited by flamingos'] },
+  { q: 'In Shillong, people bet every day on a lottery decided by ___.', a: 'archery', alts: ['arrows', 'teer', 'bow and arrow', 'archers', 'shooting arrows'], fakes: ['bullfights', 'boat races'] },
+  { q: 'The Great Banyan in Kolkata looks like a whole forest, but it has no ___.', a: 'main trunk', alts: ['trunk', 'central trunk', 'middle trunk'], fakes: ['leaves in winter', 'roots in the ground'] },
+  { q: 'The stone pillars of the Vittala temple in Hampi make ___ when tapped.', a: 'musical notes', alts: ['music', 'notes', 'musical sounds', 'sounds', 'musical tones', 'tones', 'melodies'], fakes: ['sparks', 'a cool breeze'] },
+  { q: 'The Lepakshi temple in Andhra Pradesh is famous for its ___ pillar.', a: 'hanging', alts: ['floating', 'hanging pillar', 'levitating'], fakes: ['crying', 'golden'] },
+  { q: 'Mawsynram in Meghalaya is often called the ___ place on Earth.', a: 'wettest', alts: ['rainiest', 'wettest place', 'most rainy'], fakes: ['quietest', 'windiest'] },
+  { q: 'Chess began in India as a game called ___.', a: 'chaturanga', alts: ['chaturang', 'chaturangam'], fakes: ['vajrapada', 'raja-ranee'] },
+  { q: 'Snakes and ladders began in India as a game called ___.', a: 'Moksha Patam', alts: ['mokshapatam', 'moksha patamu', 'paramapadam', 'parama padam', 'gyan chaupar', 'mokshapat', 'moksha'], fakes: ['Naga Chaupar', 'Kailash Khel'] },
+  { q: 'The English word “bungalow” comes from a style of house from ___.', a: 'Bengal', alts: ['bangla', 'bengal region', 'west bengal', 'bangladesh'], fakes: ['Burma', 'Goa'] },
+  { q: 'The word “shampoo” comes from a Hindi word that means to ___.', a: 'massage', alts: ['press', 'knead', 'squeeze', 'rub', 'massage the head'], fakes: ['wash', 'foam'] },
+  { q: 'India’s Fairy Queen, built in 1855, was once listed by Guinness as the world’s oldest working ___.', a: 'steam locomotive', alts: ['steam engines', 'steam engine', 'steam locomotive', 'steam locomotives', 'locomotives', 'locomotive', 'engines', 'trains', 'train', 'steam trains'], fakes: ['clock towers', 'printing presses'] },
+  { q: 'The Kumbh Mela crowd is so big that it has been photographed from ___.', a: 'space', alts: ['satellites', 'satellite', 'orbit', 'the space station', 'iss', 'outer space'], fakes: ['the moon', 'Mount Everest'] },
+  { q: 'Aranmula in Kerala is famous for mirrors made of ___, not glass.', a: 'metal', alts: ['metal alloy', 'bronze', 'bell metal', 'alloy', 'brass', 'tin', 'copper', 'polished metal'], fakes: ['polished stone', 'mica'] },
+  { q: 'In Kuttanad, Kerala, farmers grow rice ___ sea level.', a: 'below', alts: ['beneath', 'under', 'lower than'], fakes: ['on rafts floating at', 'in terraces 2 km above'] },
+];
+
+const odd = [
+  { q: 'A group of flamingos is called a ___.', a: 'flamboyance', fakes: ['blush', 'pinkery'] },
+  { q: 'A group of crows is called a ___.', a: 'murder', fakes: ['cackle', 'shadow'] },
+  { q: 'A group of owls is called a ___.', a: 'parliament', fakes: ['library', 'senate'] },
+  { q: 'An octopus has ___ hearts.', a: 'three', alts: ['3'], fakes: ['eight', 'two'] },
+  { q: 'Honey found in ancient Egyptian tombs was still ___.', a: 'edible', alts: ['eatable', 'good to eat', 'safe to eat', 'fine to eat', 'fresh', 'good'], fakes: ['magnetic', 'turned to stone'] },
+  { q: 'The dot over a lowercase i is called a ___.', a: 'tittle', fakes: ['jot', 'speck'] },
+  { q: 'Wombats make poop shaped like ___.', a: 'cubes', alts: ['cube', 'squares', 'square', 'dice', 'boxes', 'box', 'cubed'], fakes: ['stars', 'hearts'] },
+  { q: 'Bananas are very slightly ___ because of their potassium.', a: 'radioactive', fakes: ['magnetic', 'electric'] },
+  { q: 'The national animal of Scotland is the ___.', a: 'unicorn', fakes: ['red deer', 'highland cow'] },
+  { q: 'The plastic tip at the end of a shoelace is called the ___.', a: 'aglet', alts: ['aiglet'], fakes: ['lacelet', 'nib'] },
+  { q: 'Sea otters ___ while they sleep so they don’t drift apart.', a: 'hold hands', alts: ['hold paws', 'holding hands', 'hold each other', 'link arms', 'hold each others hands', 'hold hands with each other'], fakes: ['hum softly', 'sleep in circles'] },
+  { q: 'A day on Venus is longer than its ___.', a: 'year', alts: ['year on venus', 'orbit', 'orbit around the sun'], fakes: ['night', 'moon’s orbit'] },
+  { q: 'The Eiffel Tower gets about 15 cm ___ in summer.', a: 'taller', alts: ['higher', 'tall', 'in height', 'longer'], fakes: ['wider at the base', 'shorter'] },
+  { q: 'Fredric Baur, who designed the Pringles can, had some of his ashes ___ in one.', a: 'buried', alts: ['placed', 'put', 'kept', 'interred', 'stored', 'laid to rest'], fakes: ['launched into space', 'sold'] },
+  { q: 'Before alarm clocks, some people paid a ___ to tap on their window and wake them up.', a: 'knocker-upper', alts: ['knocker upper', 'knockerupper', 'knocker-up', 'knocker up', 'knocker'], fakes: ['window-waker', 'rooster man'] },
+  { q: 'A shrimp’s heart is in its ___.', a: 'head', fakes: ['tail', 'back'] },
+  { q: 'An ostrich’s eye is bigger than its ___.', a: 'brain', fakes: ['heart', 'beak'] },
+  { q: 'Hot water can sometimes freeze faster than cold water. This is called the ___ effect.', a: 'Mpemba', alts: ['mpemba effect'], fakes: ['Leidenfrost', 'Kelvin'] },
+  { q: 'The fingerprints of a ___ are so like a human’s that they could confuse a crime scene.', a: 'koala', alts: ['koalas', 'koala bear'], fakes: ['sloth', 'raccoon'] },
+  { q: 'Play-Doh was first sold as a ___.', a: 'wallpaper cleaner', alts: ['wall paper cleaner', 'cleaner', 'wallpaper cleaning putty', 'cleaning putty', 'wall cleaner'], fakes: ['denture glue', 'window sealant'] },
+  { q: 'Cleopatra lived closer in time to the Moon landing than to the building of the Great ___.', a: 'Pyramid', alts: ['pyramids', 'pyramid of giza', 'pyramids of giza', 'great pyramid', 'pyramid of khufu'], fakes: ['Lighthouse of Alexandria', 'Library of Alexandria'] },
+  { q: 'Oxford University is older than the ___ Empire.', a: 'Aztec', alts: ['aztecs'], fakes: ['Roman', 'Persian'] },
+  { q: 'The war between Britain and Zanzibar in 1896 lasted about ___ minutes.', a: '38', alts: ['thirty-eight', 'thirty eight', '38 minutes', '40', 'forty', '45', 'forty-five', 'forty five'], fakes: ['90', '12'] },
+  { q: 'A bolt of lightning is about five times hotter than the surface of the ___.', a: 'Sun', alts: ['the sun', 'sun’s surface'], fakes: ['Moon', 'a toaster'] },
+  { q: 'Peanuts are not really nuts. They are ___.', a: 'legumes', alts: ['legume', 'beans', 'bean', 'pulses', 'pulse', 'a legume', 'peas'], fakes: ['roots', 'tubers'] },
+  { q: 'Strawberries are not true berries, but ___ are.', a: 'bananas', alts: ['banana'], fakes: ['cherries', 'raspberries'] },
+  { q: 'Sloths can hold their breath longer than ___.', a: 'dolphins', alts: ['dolphin'], fakes: ['sea turtles', 'whales'] },
+  { q: 'Butterflies taste with their ___.', a: 'feet', alts: ['legs', 'foot'], fakes: ['wings', 'eyes'] },
+  { q: 'In Switzerland, it is illegal to own just one ___.', a: 'guinea pig', alts: ['guinea pigs', 'guineapig'], fakes: ['cow', 'cuckoo clock'] },
+  { q: 'Potatoes and tomatoes belong to the same plant family as deadly ___.', a: 'nightshade', alts: ['belladonna', 'deadly nightshade'], fakes: ['hemlock', 'foxglove'] },
+  { q: 'The Q in Q-tips stands for ___.', a: 'quality', alts: ['quality tips'], fakes: ['quick', 'queen'] },
+  { q: 'The # symbol has an official name: the ___.', a: 'octothorpe', alts: ['octothorp'], fakes: ['crosshatchet', 'lattice mark'] },
+  { q: 'Nintendo was founded in 1889 to make ___.', a: 'playing cards', alts: ['cards', 'hanafuda', 'hanafuda cards', 'card games', 'card'], fakes: ['paper lanterns', 'wooden toys'] },
+  { q: 'By number of units made, Lego is one of the world’s biggest makers of ___.', a: 'tyres', alts: ['tires', 'tyre', 'tire', 'rubber tyres', 'wheels', 'wheel'], fakes: ['tiny doors', 'plastic flowers'] },
+  { q: 'Coca-Cola was first sold as a ___.', a: 'medicine', alts: ['tonic', 'patent medicine', 'nerve tonic', 'health tonic', 'headache cure', 'cure', 'medicinal drink'], fakes: ['hair oil', 'cleaning liquid'] },
+  { q: 'Kangaroos cannot easily walk ___.', a: 'backwards', alts: ['backward', 'in reverse', 'back'], fakes: ['uphill', 'in the dark'] },
+  { q: 'A garden snail can have thousands of ___.', a: 'teeth', alts: ['tooth', 'tiny teeth'], fakes: ['eyes', 'hearts'] },
+];
+
+const bollywood = [
+  { q: 'Raja Harishchandra (1913), India’s first full-length feature film, was made by ___.', a: 'Dadasaheb Phalke', alts: ['Phalke', 'Dhundiraj Phalke', 'Dhundiraj Govind Phalke', 'Dada Saheb Phalke', 'Dadasaheb'], fakes: ['V. Shantaram', 'Himanshu Rai'] },
+  { q: 'Alam Ara (1931) was India’s first ___ film.', a: 'talkie', alts: ['sound', 'talking', 'speaking', 'talkie film'], fakes: ['colour', '3D'] },
+  { q: 'In Raja Harishchandra (1913), Queen Taramati was played by a ___.', a: 'man', alts: ['male actor', 'boy', 'male', 'guy', 'young man', 'cook'], fakes: ['real queen', 'ten-year-old girl'] },
+  { q: 'Shah Rukh Khan’s sea-facing bungalow in Mumbai is called ___.', a: 'Mannat', fakes: ['Khwaab', 'Sitara'] },
+  { q: 'Amitabh Bachchan’s Mumbai home, where fans gather every Sunday, is called ___.', a: 'Jalsa', alts: ['Prateeksha', 'Janak'], fakes: ['Shehenshah', 'Madhushala'] },
+  { q: 'Before films, Amitabh Bachchan was reportedly turned down by All India Radio because of his ___.', a: 'voice', alts: ['deep voice', 'heavy voice', 'baritone', 'heavy baritone'], fakes: ['height', 'handwriting'] },
+  { q: 'DDLJ ran for over 1,000 weeks at Mumbai’s ___ cinema.', a: 'Maratha Mandir', alts: ['maratha mandir theatre', 'maratha'], fakes: ['Regal', 'Gaiety'] },
+  { q: 'Aamir Khan’s first film, as a child actor, was ___.', a: 'Yaadon Ki Baaraat', alts: ['yaadon ki baarat', 'yadon ki baraat', 'yaadon ki barat', 'yadon ki barat', 'yaadon ki baraat'], fakes: ['Bobby', 'Hum Kisise Kum Nahin'] },
+  { q: 'Mughal-e-Azam’s song “Pyar Kiya To Darna Kya” was shot in a palace set covered in ___.', a: 'mirrors', alts: ['mirror', 'glass', 'tiny mirrors', 'mirror work', 'mirrored glass'], fakes: ['marigolds', 'candles'] },
+  { q: 'Lagaan was nominated for the Oscar for Best ___ Film.', a: 'Foreign Language', alts: ['foreign', 'foreign language film', 'international feature', 'international'], fakes: ['Musical', 'Ensemble'] },
+  { q: 'In Sholay, Gabbar Singh terrorises the village of ___.', a: 'Ramgarh', fakes: ['Rampur', 'Chandanpur'] },
+  { q: 'Most of Sholay was shot among the rocky hills near ___ in Karnataka.', a: 'Ramanagara', alts: ['ramanagaram', 'ramnagar', 'ramanagar', 'ramnagara', 'ramadevara betta'], fakes: ['Hampi', 'Chitradurga'] },
+  { q: 'Before he became a superstar, Rajinikanth worked as a bus ___.', a: 'conductor', alts: ['ticket conductor', 'bus conductor'], fakes: ['driver', 'mechanic'] },
+  { q: 'Kishore Kumar’s real name was ___.', a: 'Abhas Kumar Ganguly', alts: ['Abhas Kumar', 'Abhas', 'Abhas Ganguly', 'Abhash Kumar Ganguly'], fakes: ['Kumar Ashok Ganguly', 'Kishore Lal Ganguly'] },
+  { q: 'Dilip Kumar’s real name was ___.', a: 'Muhammad Yusuf Khan', alts: ['Yusuf Khan', 'Mohammed Yusuf Khan', 'Mohammad Yusuf Khan', 'Yusuf', 'Mohd Yusuf Khan'], fakes: ['Mohammad Dilawar Khan', 'Zakir Hussain Khan'] },
+  { q: 'Akshay Kumar’s birth name is ___.', a: 'Rajiv Hari Om Bhatia', alts: ['Rajiv Bhatia', 'Rajiv', 'Rajiv Hari Om'], fakes: ['Akhil Kumar Bhatia', 'Vikram Kumar Bhatia'] },
+  { q: 'Before films, Akshay Kumar worked in Bangkok as a ___.', a: 'chef', alts: ['cook', 'waiter', 'chef and waiter', 'restaurant cook', 'kitchen helper'], fakes: ['tour guide', 'boxing referee'] },
+  { q: 'Mogambo’s famous line in Mr. India is “Mogambo ___ hua”.', a: 'khush', alts: ['khush hua', 'khus', 'kush'], fakes: ['naraz', 'pareshan'] },
+  { q: 'In 3 Idiots, Rancho’s real name turns out to be ___.', a: 'Phunsukh Wangdu', alts: ['Phunsuk Wangdu', 'Phunsukh', 'Wangdu', 'Phunsuk'], fakes: ['Chhote Ram Wangchuk', 'Ranchoddas Chanchad'] },
+  { q: 'Lata Mangeshkar’s “Ae Mere Watan Ke Logon” is said to have moved ___ to tears.', a: 'Jawaharlal Nehru', alts: ['Nehru', 'Pandit Nehru', 'Pt Nehru', 'Chacha Nehru', 'Prime Minister Nehru', 'Jawahar Lal Nehru'], fakes: ['Indira Gandhi', 'Lal Bahadur Shastri'] },
+  { q: 'In Mr. India, Arun’s invisibility stops working under ___ light.', a: 'red', alts: ['red light', 'reddish'], fakes: ['blue', 'ultraviolet'] },
+  { q: 'In Sholay, Basanti’s horse is called ___.', a: 'Dhanno', alts: ['dhanno rani'], fakes: ['Bijli', 'Rani'] },
+  { q: 'Kaun Banega Crorepati is based on the British quiz show ___.', a: 'Who Wants to Be a Millionaire', alts: ['who wants to be a millionaire?', 'millionaire', 'who wants to be millionaire'], fakes: ['The Weakest Link', 'Mastermind'] },
+  { q: 'The Filmfare trophy is a statuette known as the ___ Lady.', a: 'Black', alts: ['black lady'], fakes: ['Golden', 'Silver'] },
+  { q: 'Raj Kapoor’s famous film studio in Chembur was called ___ Studios.', a: 'RK', alts: ['r k', 'r.k.', 'rk films'], fakes: ['Awaara', 'Chembur Talkies'] },
+  { q: 'Guru Dutt’s Kaagaz Ke Phool (1959) was India’s first film shot in ___.', a: 'CinemaScope', alts: ['cinema scope', 'widescreen', 'wide screen', 'scope'], fakes: ['Technicolor', '3D'] },
+  { q: 'Madhubala’s real name was ___.', a: 'Mumtaz Jehan Dehlavi', alts: ['Mumtaz Jehan', 'Mumtaz Jahan', 'Mumtaz', 'Mumtaz Jehan Begum Dehlavi', 'Mumtaz Jahan Dehlavi'], fakes: ['Rukhsana Begum', 'Zeenat Jehan'] },
+  { q: 'Mithun Chakraborty’s Disco Dancer (1982) became a huge hit in the ___.', a: 'Soviet Union', alts: ['USSR', 'Russia', 'soviet russia'], fakes: ['Caribbean', 'Brazil'] },
+  { q: 'Amitabh Bachchan was badly injured in 1982 while shooting a fight scene for ___.', a: 'Coolie', fakes: ['Shakti', 'Namak Halaal'] },
+  { q: 'One of the first TV shows Shah Rukh Khan starred in was ___.', a: 'Fauji', alts: ['Dil Dariya', 'Circus'], fakes: ['Hum Log', 'Nukkad'] },
+  { q: 'Aishwarya Rai was crowned Miss World in ___.', a: '1994', alts: ['nineteen ninety four', '94'], fakes: ['1997', '1991'] },
+  { q: 'The song “Lungi Dance” from Chennai Express is a tribute to ___.', a: 'Rajinikanth', alts: ['Rajni', 'Rajini', 'Rajnikanth', 'Thalaiva', 'Rajinikant', 'Thalaivar', 'Rajni sir'], fakes: ['Kamal Haasan', 'MGR'] },
+  { q: 'In Hum Aapke Hain Koun..!, a ___ named Tuffy helps bring the lovers together.', a: 'dog', alts: ['pomeranian', 'puppy', 'pet dog', 'doggy'], fakes: ['parrot', 'goat'] },
+  { q: 'In Andaz Apna Apna, the comic villain is called Crime Master ___.', a: 'Gogo', fakes: ['Pappu', 'Dabbu'] },
+  { q: 'The famous line “Mere paas ___ hai” is from Deewaar.', a: 'maa', alts: ['ma', 'mother', 'mom', 'mummy', 'mum'], fakes: ['bangla', 'izzat'] },
+];
+
+const food = [
+  { q: 'Chicken tikka masala is often said to have been invented in ___.', a: 'Glasgow', alts: ['Scotland', 'Britain', 'UK', 'United Kingdom', 'Great Britain'], fakes: ['Lahore', 'Amritsar'] },
+  { q: 'Chillies, now in almost every Indian dish, first came from the ___.', a: 'Americas', alts: ['America', 'South America', 'Central America', 'Mexico', 'New World', 'Latin America'], fakes: ['Himalayas', 'Arabian Peninsula'] },
+  { q: 'Pav, Mumbai’s favourite bread, was brought to India by the ___.', a: 'Portuguese', alts: ['portugal', 'portuguese traders'], fakes: ['British', 'Irani café owners'] },
+  { q: 'The samosa is believed to have reached India from ___.', a: 'Central Asia', alts: ['Middle East', 'Persia', 'Iran', 'Central Asian traders'], fakes: ['China', 'Portugal'] },
+  { q: 'Gulab jamun is named after rose water and the ___ fruit.', a: 'jamun', alts: ['java plum', 'black plum', 'jambul'], fakes: ['jackfruit', 'chikoo'] },
+  { q: 'Mumbai’s vada pav was made famous in 1966 by a street vendor outside ___ station.', a: 'Dadar', alts: ['dadar station'], fakes: ['Churchgate', 'Victoria Terminus'] },
+  { q: 'Mysore Pak was first made in the kitchen of the ___.', a: 'Mysore Palace', alts: ['palace', 'royal palace', 'maharaja', 'king', 'royal kitchen', 'wodeyars', 'maharaja of mysore', 'royal family'], fakes: ['Mysore railway canteen', 'Chamundi temple'] },
+  { q: 'The rasgulla’s birthplace is fiercely argued over by West Bengal and ___.', a: 'Odisha', alts: ['Orissa'], fakes: ['Bangladesh', 'Assam'] },
+  { q: 'The bhut jolokia from Northeast India is also known as the ___ pepper.', a: 'ghost', alts: ['ghost chilli', 'ghost pepper', 'ghost chili'], fakes: ['dragon', 'devil'] },
+  { q: 'Kadaknath, a chicken breed from Madhya Pradesh, has ___ meat.', a: 'black', alts: ['dark', 'black coloured', 'jet black', 'black colored'], fakes: ['blue', 'sweet'] },
+  { q: 'Saffron is made from the dried ___ of a crocus flower.', a: 'stigmas', alts: ['stigma', 'threads', 'styles'], fakes: ['petals', 'seeds'] },
+  { q: 'Maggi noodles were banned in India for a few months in ___.', a: '2015', alts: ['twenty fifteen'], fakes: ['2009', '2018'] },
+  { q: 'Each cashew nut grows hanging under a fruit called the cashew ___.', a: 'apple', alts: ['apple fruit', 'cashew apple'], fakes: ['pear', 'berry'] },
+  { q: 'A pineapple plant takes about ___ to grow one pineapple.', a: 'two years', alts: ['2 years', '2', 'two', '18 months', 'eighteen months', '1.5 years', '24 months', 'one and a half years', '2 yrs'], fakes: ['six weeks', 'five years'] },
+  { q: 'Legend says coffee came to India when Baba Budan smuggled seven beans from ___.', a: 'Yemen', alts: ['Mocha', 'Arabia', 'Mokha', 'Mecca'], fakes: ['Ethiopia', 'Brazil'] },
+  { q: 'Tea bags caught on after a merchant sent tea samples in small ___ bags.', a: 'silk', alts: ['silk bags', 'silken'], fakes: ['paper', 'jute'] },
+  { q: 'Corn flakes were first made at a ___ as a plain health food.', a: 'sanitarium', alts: ['sanatorium', 'hospital', 'health spa', 'health resort', 'clinic', 'health centre'], fakes: ['army camp', 'monastery'] },
+  { q: 'The first version of Nutella was a solid block, made to stretch scarce ___.', a: 'chocolate', alts: ['cocoa', 'cacao'], fakes: ['butter', 'milk'] },
+  { q: 'Before the 1600s, most farmed carrots were ___ or yellow.', a: 'purple', alts: ['violet'], fakes: ['blue', 'green'] },
+  { q: 'Popsicles were invented by an 11-year-old who left a fizzy drink outside overnight with a ___ in it.', a: 'stirring stick', alts: ['stick', 'stirrer', 'stir stick', 'wooden stick', 'stirring rod'], fakes: ['straw', 'spoon'] },
+  { q: 'The chocolate chip cookie was invented at the ___ Inn in Massachusetts.', a: 'Toll House', alts: ['tollhouse', 'toll'], fakes: ['Holiday', 'Cookie Jar'] },
+  { q: 'Fortune cookies were most likely invented by people from ___, not China.', a: 'Japan', alts: ['California', 'USA', 'America', 'San Francisco', 'United States', 'US', 'Los Angeles', 'japanese'], fakes: ['Korea', 'Vietnam'] },
+  { q: 'Worcestershire sauce gets its savoury kick from fermented ___.', a: 'anchovies', alts: ['anchovy', 'fish', 'tamarind', 'anchovies and tamarind'], fakes: ['mangoes', 'mushrooms'] },
+  { q: 'Some pink sweets and yogurts get their colour from crushed ___.', a: 'insects', alts: ['beetles', 'bugs', 'cochineal', 'cochineal insects', 'cochineal bugs', 'carmine', 'insect'], fakes: ['coral', 'pink salt'] },
+  { q: 'Stored in big piles, pistachios can ___ on their own.', a: 'catch fire', alts: ['burst into flames', 'combust', 'ignite', 'self-ignite', 'set on fire', 'spontaneously combust', 'burn', 'self combust', 'catch on fire'], fakes: ['sprout', 'turn blue'] },
+  { q: 'Ripe cranberries ___, which is one way farmers test them.', a: 'bounce', alts: ['bounces', 'bounce like balls', 'can bounce'], fakes: ['glow', 'squeak'] },
+  { q: 'Apples float in water because they are about 25% ___.', a: 'air', alts: ['gas'], fakes: ['sugar', 'wax'] },
+  { q: 'Farmers in Japan grow ___ in boxes to make them square.', a: 'watermelons', alts: ['watermelon', 'melons', 'melon'], fakes: ['mangoes', 'pumpkins'] },
+  { q: 'Hyderabadi haleem was India’s first meat dish to get a ___ tag.', a: 'GI', alts: ['geographical indication', 'geographical indication tag', 'g.i.', 'gi tag', 'geographic indication'], fakes: ['halal', 'heritage'] },
+  { q: 'The word “curry” probably comes from the Tamil word ___.', a: 'kari', alts: ['kaari'], fakes: ['kootu', 'kurma'] },
+  { q: 'Petha, the see-through sweet made from ash gourd, is a speciality of ___.', a: 'Agra', fakes: ['Mathura', 'Lucknow'] },
+  { q: 'Bebinca, a many-layered dessert, is a festive favourite in ___.', a: 'Goa', alts: ['goan'], fakes: ['Kerala', 'Puducherry'] },
+  { q: 'Kerala banana chips are traditionally fried in ___ oil.', a: 'coconut', alts: ['coconut oil'], fakes: ['mustard', 'sesame'] },
+  { q: 'Bikaneri bhujia is made mainly from ___ flour.', a: 'moth bean', alts: ['moth', 'moth dal', 'matki', 'gram', 'besan', 'moth bean and gram', 'chickpea', 'gram flour'], fakes: ['rice', 'corn'] },
+  { q: 'In the 1830s, tomatoes were sold in pill form as a cure for ___.', a: 'indigestion', alts: ['diarrhoea', 'diarrhea', 'upset stomach', 'stomach ache', 'jaundice', 'dyspepsia', 'stomach problems'], fakes: ['baldness', 'hiccups'] },
+];
+
+export const QUESTIONS = { india, odd, bollywood, food };
+
+export const PACK_IDS = ['india', 'odd', 'bollywood', 'food', 'mixed'];
+
+/** All questions of a pack, as {id, q, a, alts, fakes}. 'mixed' (or unknown) = every pack together. */
+export function packPool(pack) {
+  const lists = pack === 'mixed' || !QUESTIONS[pack] ? Object.entries(QUESTIONS) : [[pack, QUESTIONS[pack]]];
+  const out = [];
+  for (const [id, list] of lists) {
+    list.forEach((x, n) => out.push({ id: `${id}:${n}`, q: x.q, a: x.a, alts: x.alts || [], fakes: x.fakes || [] }));
+  }
+  return out;
+}

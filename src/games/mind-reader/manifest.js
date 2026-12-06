@@ -1,0 +1,25 @@
+export default {
+  id: 'mind-reader',
+  name: 'Mind Reader',
+  tagline: 'Give a clue. Can your team find the spot?',
+  color: 'lilac',
+  shape: 'pill',
+  order: 60,
+  players: { min: 2, max: 12 },
+  needsNames: true,
+  modes: ['local', 'online'],
+  shelves: ['party'],
+  rules: [
+    'A dial has two opposite ends, like Mild and Spicy. A secret zone is hiding somewhere on it.',
+    'The clue-giver peeks at the zone, then says one clue out loud that points to that spot. Words from the scale are not allowed.',
+    'Their team drags the needle to where they think the zone is. 4 points for a bullseye, 3 for close, 2 for the edge.',
+    '2 or 3 players: everyone else guesses in turn. 4 or more: two teams take turns.',
+    'First to the target score wins.',
+    'Own phones: only the clue-giver sees the zone and types the clue. Teammates share one live needle and lock it in together.',
+  ],
+  options: [
+    { id: 'goal', label: 'Play to', default: 10, choices: [{ value: 10, label: '10 points' }, { value: 15, label: '15 points' }, { value: 20, label: '20 points' }] },
+  ],
+  sfx: ['flip', 'pop', 'tick', 'correct', 'wrong', 'win', 'sticker', 'whoosh', 'peel'],
+  load: () => import('./game.js'),
+};

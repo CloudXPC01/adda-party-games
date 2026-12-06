@@ -1,0 +1,25 @@
+export default {
+  id: 'mafia',
+  name: 'Mafia Narrator',
+  tagline: 'The phone is your narrator. Lights out.',
+  color: 'pink',
+  shape: 'rect',
+  order: 70,
+  players: { min: 5, max: 12 },
+  needsNames: true,
+  modes: ['local', 'online'],
+  shelves: ['party'],
+  rules: [
+    'Each player secretly sees a role: Mafia, Doctor, Detective, Villager (and maybe a Jester).',
+    'At night the phone goes round. Everyone takes it in turn and taps a name, so nobody can tell who has a power.',
+    'By day, the phone announces who was lost. Talk it out, then vote someone out.',
+    'Town wins when every Mafia is gone. The Mafia win when they equal the rest. The Jester wins alone if you vote them out.',
+    'Own phones: your role is on your own screen (press and hold to peek). Mafia, Doctor and Detective act on their phones at night; everyone votes on theirs. The host phone does the talking (speaker icon).',
+  ],
+  options: [
+    { id: 'jester', label: 'Jester', default: false, choices: [{ value: false, label: 'Off' }, { value: true, label: 'On' }] },
+    { id: 'discuss', label: 'Day talking time', default: 3, choices: [{ value: 2, label: '2 min' }, { value: 3, label: '3 min' }, { value: 5, label: '5 min' }] },
+  ],
+  sfx: ['flip', 'pop', 'boom', 'whoosh', 'tick', 'buzzer', 'sticker', 'correct', 'wrong'],
+  load: () => import('./game.js'),
+};

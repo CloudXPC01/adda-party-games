@@ -1,0 +1,157 @@
+/* Dots & Boxes: pencil game on a paper card. All classes prefixed db-. */
+
+.db-stage { gap: 10px; }
+
+/* ---- players strip */
+.db-strip { flex: none; display: flex; gap: 8px; }
+.db-strip--grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.db-pl {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-width: 3px;
+  border-radius: 16px;
+  transition: background-color var(--dur) ease, transform var(--dur) var(--ease-slap);
+}
+.db-pl.is-turn { transform: translateY(-2px) scale(1.02); box-shadow: var(--shadow-stuck); }
+.db-pl__txt { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.db-pl__name { font-size: var(--t-sm); line-height: 1.1; overflow-wrap: break-word; }
+.db-pl__score { font-size: var(--t-lg); line-height: 1; }
+
+.db-status {
+  flex: none;
+  min-height: 1.2em;
+  text-align: center;
+  font-size: var(--t-lg);
+  color: var(--kraft-ink);
+  overflow-wrap: break-word;
+}
+
+/* ---- board */
+.db-boardwrap {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.db-svg {
+  display: block;
+  flex: none;
+  width: 0;
+  height: 0;
+  background: var(--paper);
+  border-radius: 16px;
+  box-shadow: var(--shadow-paper);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.db-guide {
+  stroke: rgba(20, 20, 20, 0.22);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 10;
+}
+.db-dot { fill: var(--ink); }
+
+.db-ink, .db-col { stroke-linecap: round; visibility: hidden; }
+.db-ink { stroke: var(--ink); stroke-width: 17; }
+.db-col { stroke: var(--pc, #fff); stroke-width: 10; }
+.db-line.is-on .db-ink, .db-line.is-on .db-col { visibility: visible; }
+.db-line.is-new .db-ink, .db-line.is-new .db-col {
+  stroke-dasharray: 100;
+  animation: db-draw 220ms ease-out both;
+}
+@keyframes db-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+.db-halo {
+  stroke: var(--sun);
+  stroke-width: 34;
+  stroke-linecap: round;
+  opacity: 0;
+  pointer-events: none;
+}
+.db-halo.is-on { opacity: 0.9; animation: db-pulse 1.5s ease-in-out infinite; }
+@keyframes db-pulse { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.45; } }
+
+.db-preview { display: none; pointer-events: none; }
+.db-preview.is-on { display: inline; }
+.db-pink { stroke: var(--ink); stroke-width: 17; stroke-linecap: round; opacity: 0.45; }
+.db-pcol { stroke: var(--pc, #fff); stroke-width: 10; stroke-linecap: round; opacity: 0.8; }
+
+.db-hit { fill: transparent; pointer-events: all; cursor: pointer; }
+.db-hit.is-taken { pointer-events: none; }
+
+.db-slap {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: db-slap 420ms var(--ease-slap) both;
+}
+@keyframes db-slap {
+  0% { transform: rotate(-10deg) scale(1.55); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: rotate(0) scale(1); opacity: 1; }
+}
+.db-st-text {
+  font-family: var(--f-print);
+  font-size: 38px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* ---- results */
+.db-head { padding: 16px 18px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+.db-headline { font-size: var(--t-xl); overflow-wrap: break-word; }
+.db-head p { font-weight: 700; }
+.db-rows { display: flex; flex-direction: column; gap: 10px; }
+.db-row {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-width: 3px;
+  border-radius: 16px;
+}
+.db-row__rank { font-size: var(--t-md); min-width: 14px; text-align: center; }
+.db-row__name { font-size: var(--t-md); overflow-wrap: break-word; min-width: 0; }
+.db-row__wins { display: inline-flex; align-items: center; gap: 3px; font-weight: 800; font-size: var(--t-sm); min-width: 34px; justify-content: flex-end; }
+.db-row__wins svg { width: 16px; height: 16px; }
+.db-tally { font-weight: 700; font-size: var(--t-sm); text-align: center; overflow-wrap: break-word; }
+
+@media (max-width: 340px) {
+  .db-pl { padding: 5px 8px; gap: 6px; }
+  .db-row { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  .db-row__rank { display: none; }
+}
+
+/* ---- online (own phones) */
+.db-banner {
+  flex: none;
+  padding: 8px 14px;
+  text-align: center;
+  border-width: 3px;
+  border-radius: 16px;
+  font-size: var(--t-lg);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.db-banner__txt { overflow-wrap: break-word; min-width: 0; }
+.db-banner.is-mine { animation: db-nudge 1.4s ease-in-out infinite; }
+@keyframes db-nudge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+.db-pl__row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.db-you { font-size: 12px; padding: 1px 7px; }
+.db-svg.db-locked .db-hit { cursor: default; }
+
+/* narrow phones: a long first name (e.g. Bhagyashree) must fit its seat card on one line, never split mid-word */
+@media (max-width: 399px) {
+  .db-pl__name { font-size: 12.5px; letter-spacing: -0.01em; }
+}

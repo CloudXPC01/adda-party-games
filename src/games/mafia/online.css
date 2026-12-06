@@ -1,0 +1,47 @@
+/* Mafia Narrator, own phones. Prefix: mfo- (shares mf- classes with style.css) */
+.mfo { gap: 10px; }
+.mfo-col { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.mfo-big { padding: 18px 16px; text-align: center; display: flex; flex-direction: column; gap: 10px; border-radius: 18px; overflow-wrap: break-word; }
+
+/* hold-to-peek role card */
+.mfo-peek {
+  position: relative; padding: 20px 16px; border-radius: 18px; min-height: 240px;
+  display: flex; flex-direction: column; justify-content: center; align-items: stretch; text-align: center;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; cursor: pointer;
+  transition: background-color .12s;
+}
+.mfo-cover { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.mfo-cover__t { font-size: var(--t-xl); line-height: 1.05; overflow-wrap: break-word; }
+.mfo-cover small { font-size: var(--t-sm); font-weight: 700; }
+.mfo-face { display: none; flex-direction: column; align-items: center; gap: 12px; }
+.mfo-peek.mfo-on .mfo-cover { display: none; }
+.mfo-peek.mfo-on .mfo-face { display: flex; }
+
+.mfo-peekbar {
+  min-height: 48px; padding: 8px 14px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  text-align: center; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; cursor: pointer;
+  font-size: var(--t-sm); overflow-wrap: break-word;
+}
+.mfo-peekbar .marker { overflow-wrap: break-word; min-width: 0; }
+
+/* timer */
+.mfo-timewrap { display: flex; justify-content: center; }
+.mfo-timer--sm { padding: 6px 20px; font-size: clamp(1.6rem, 9vw, 2.2rem); }
+
+/* target buttons */
+.mfo-pname { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.mfo-tag { font-size: 12px; font-weight: 800; line-height: 1.1; color: var(--ink); overflow-wrap: break-word; }
+.mfo-tag:empty { display: none; }
+.mf-pick:disabled { opacity: .55; }
+.mf-pick[aria-pressed="true"]:disabled { opacity: 1; }
+.mfo-status { text-align: center; min-height: 1.4em; }
+.mf-night .mfo-status { color: #eceaff; }
+.mfo-result { display: flex; flex-direction: column; }
+.mfo-result:empty { display: none; }
+.mfo-clues { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.mfo-next { text-align: center; }
+.mfo-voted { display: flex; flex-direction: column; gap: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mfo-peek { transition: none; }
+}

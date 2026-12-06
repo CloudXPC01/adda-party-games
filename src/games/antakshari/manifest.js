@@ -1,0 +1,25 @@
+export default {
+  id: 'antakshari',
+  name: 'Antakshari',
+  tagline: 'Sing a song. Last letter starts the next one.',
+  color: 'sun',
+  shape: 'pill',
+  order: 38,
+  players: { min: 2, max: 12 },
+  needsNames: true,
+  modes: ['local'],
+  shelves: ['party'],
+  rules: [
+    'Two teams take turns singing. The phone shows the letter the next song must start with.',
+    'Sing a song that starts with that letter before the clock runs out, then tap Sang it! for a point.',
+    'The other team taps the last letter of the song you sang and has to start theirs with it. Stuck? Tap Random letter.',
+    'If time runs out, tap Out of time. No point, and the other team gets a go. Most points at the end wins.',
+  ],
+  options: [
+    { id: 'time', label: 'Time per song', default: 30, choices: [{ value: 20, label: '20 s' }, { value: 30, label: '30 s' }, { value: 45, label: '45 s' }] },
+    { id: 'rounds', label: 'Length', default: 10, choices: [{ value: 10, label: '10 songs each' }, { value: 20, label: '20 songs each' }, { value: 0, label: 'Until we finish' }] },
+    { id: 'hard', label: 'Hard letters (Q, X, Z)', default: 'skip', choices: [{ value: 'skip', label: 'Skip them' }, { value: 'any', label: 'Allow them' }] },
+  ],
+  sfx: ['correct', 'wrong', 'buzzer', 'tick', 'pop', 'flip', 'shuffle', 'win'],
+  load: () => import('./game.js'),
+};

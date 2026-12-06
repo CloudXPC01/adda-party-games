@@ -1,0 +1,26 @@
+export default {
+  id: 'drawing-telephone',
+  name: 'Drawing Telephone',
+  tagline: 'Draw it, guess it, watch it fall apart.',
+  color: 'tang',
+  shape: 'rect',
+  order: 45,
+  players: { min: 4, max: 10 },
+  needsNames: true,
+  modes: ['local', 'online'],
+  shelves: ['party'],
+  rules: [
+    'Everyone starts with a phrase: a random prompt or one you write yourself.',
+    'The next person draws it. The next one guesses the drawing in words. Then someone draws that guess, and so on.',
+    'You only ever see the step right before yours. No peeking, no talking.',
+    'At the end the whole chain is revealed, step by step. Enjoy how badly it fell apart.',
+  ],
+  options: [
+    { id: 'draw', label: 'Drawing time', default: 60, choices: [{ value: 45, label: '45 s' }, { value: 60, label: '60 s' }, { value: 90, label: '90 s' }] },
+    { id: 'guess', label: 'Guessing time', default: 30, choices: [{ value: 20, label: '20 s' }, { value: 30, label: '30 s' }, { value: 45, label: '45 s' }] },
+    { id: 'start', label: 'Start with', default: 'random', choices: [{ value: 'random', label: 'Random prompt' }, { value: 'own', label: 'My own phrase' }] },
+  ],
+  customCards: { kinds: [{ id: 'prompt', label: 'Prompt' }], placeholder: { prompt: 'Auntie dancing at a sangeet' } },
+  sfx: ['marker', 'pop', 'flip', 'tick', 'whoosh', 'win', 'sticker', 'tap', 'shuffle', 'peel', 'buzzer'],
+  load: () => import('./game.js'),
+};

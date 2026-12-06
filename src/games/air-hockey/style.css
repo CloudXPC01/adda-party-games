@@ -1,0 +1,58 @@
+.ah-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  border: 4px solid var(--white);
+  border-radius: 24px;
+  box-shadow: var(--shadow-stuck);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #d9b88d;
+}
+.ah-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.ah-score {
+  position: absolute;
+  left: 10px;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 4px 12px;
+  display: grid;
+  place-items: center;
+  font-family: var(--f-print);
+  font-size: var(--t-xl);
+  line-height: 1;
+  pointer-events: none;
+  --r: 0deg;
+}
+.ah-score--top { bottom: calc(50% + 10px); transform: rotate(180deg); background: var(--pink); }
+.ah-score--bot { top: calc(50% + 10px); background: var(--sky); }
+.ah-hint, .ah-flash {
+  position: absolute; left: 0; right: 0;
+  display: grid; place-items: center;
+  pointer-events: none;
+  padding: 0 16px;
+  text-align: center;
+}
+.ah-hint { color: var(--kraft-ink); font-size: var(--t-lg); }
+.ah-hint--top { top: 22%; transform: rotate(180deg); }
+.ah-hint--bot { bottom: 22%; }
+.ah-flash span { font-family: var(--f-print); font-size: var(--t-2xl); padding: 6px 18px; position: absolute; }
+.ah-flash .ah-flash__top { bottom: calc(50% + 30px); transform: rotate(180deg); }
+.ah-flash .ah-flash__bot { top: calc(50% + 30px); }
+.ah-flash { inset: 0; }
+.ah-pause svg { width: 22px; height: 22px; }
+.ah-over {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  gap: 12px;
+  padding: 24px 16px;
+  background: rgba(58, 37, 15, 0.55);
+  z-index: 5;
+}
+.ah-over__title { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.ah-over__title--top { transform: rotate(180deg); }
+.ah-over__title .print { font-size: var(--t-2xl); padding: 8px 16px; }
+.ah-over__btns { display: flex; flex-direction: column; gap: 12px; width: min(100%, 260px); }
+.ah-over__title .pill { font-size: var(--t-sm); }

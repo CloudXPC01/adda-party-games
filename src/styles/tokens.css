@@ -1,0 +1,100 @@
+/*
+  ADDA design tokens: "Sticker Bomb"
+  ---------------------------------------------------------------
+  Concept: the app is the lid of a friend's laptop. The kraft board is the
+  shared table everyone plays on. Every game, button and player is a die-cut
+  sticker stuck onto it. People write their names on masking tape in marker.
+
+  Colour carries meaning and is used the same way everywhere:
+    kraft   the table (ground). Never used for actions.
+    ink     printed text and outlines (stickers are printed in black ink).
+    paper   card stock: anything you read (prompts, rules, questions).
+    white   the die-cut border that makes something a sticker = tappable.
+    sun     GO. The main action on a screen, points, "your turn".
+    pink    HEAT. Dares, danger, penalties, the bomb, knock-outs.
+    sky     CALM. Truths, safe choices, secondary actions, info.
+    lime    RIGHT. Correct answers, success, "done".
+    tang    MAKE. Creative games (drawing, stories).
+    cobalt  ONLINE. Anything that needs friends' own phones (rooms, codes).
+    lilac   MIND. Guessing and mind games (Mind Reader, Imposter).
+
+  Type carries meaning too:
+    Dela Gothic One       printed on the sticker (titles, buttons, big numbers)
+    Bricolage Grotesque   the small print you read (body, labels)
+    Permanent Marker      written by a person (player names, turn banners, notes)
+*/
+:root {
+  color-scheme: light;
+
+  /* ground */
+  --kraft: #c49a6c;
+  --kraft-hi: #d2ab7f;
+  --kraft-lo: #a97e52;
+  --kraft-ink: #3a250f;      /* text written directly on kraft (4.9:1) */
+
+  /* materials */
+  --ink: #141414;
+  --paper: #fffdf8;
+  --paper-2: #f6efe0;
+  --white: #ffffff;
+  --tape: rgba(248, 236, 204, 0.94);
+  --tape-edge: rgba(120, 90, 40, 0.18);
+
+  /* meaning colours */
+  --sun: #ffd23f;
+  --sun-lo: #c89c00;
+  --pink: #ff4fa3;
+  --pink-lo: #c41f72;
+  --sky: #7fd1ff;
+  --sky-lo: #2c8fc4;
+  --lime: #b8f06a;
+  --lime-lo: #6aa81d;
+  --tang: #ff8a3d;
+  --tang-lo: #c4560e;
+  --cobalt: #2f5bff;
+  --cobalt-lo: #1636b8;
+  --lilac: #c4b1ff;
+  --lilac-lo: #7a5ce0;
+
+  /* player sticker colours, in pick order (ink text reads on all except cobalt) */
+  --p0: #ff4fa3; --p1: #ffd23f; --p2: #7fd1ff; --p3: #b8f06a;
+  --p4: #ff8a3d; --p5: #c4b1ff; --p6: #4fe0b5; --p7: #ffffff;
+  --p8: #ffb3c7; --p9: #2f5bff; --p10: #e8e04a; --p11: #9fe7ff;
+
+  /* type */
+  --f-print: "Dela Gothic One", "Arial Black", "Segoe UI Black", system-ui, sans-serif;
+  --f-read: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --f-hand: "Permanent Marker", "Comic Sans MS", "Chalkboard SE", cursive;
+
+  /* type scale (px at 16 root). Nothing readable below 12px. */
+  --t-xs: 0.75rem;   /* 12 labels, meta */
+  --t-sm: 0.875rem;  /* 14 secondary */
+  --t-md: 1rem;      /* 16 body */
+  --t-lg: 1.25rem;   /* 20 */
+  --t-xl: 1.625rem;  /* 26 */
+  --t-2xl: 2.125rem; /* 34 */
+  --t-3xl: 2.75rem;  /* 44 */
+
+  /* shape */
+  --die: 4px;                 /* die-cut white border */
+  --r-sticker: 18px;
+  --r-pill: 999px;
+  --shadow-stuck: 0 3px 0 rgba(60, 35, 10, 0.35), 0 10px 16px -8px rgba(60, 35, 10, 0.55);
+  --shadow-pressed: 0 1px 0 rgba(60, 35, 10, 0.35), 0 3px 6px -3px rgba(60, 35, 10, 0.5);
+  --shadow-paper: 0 2px 0 rgba(60, 35, 10, 0.18), 0 18px 30px -18px rgba(60, 35, 10, 0.6);
+
+  /* spacing */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px;
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* motion */
+  --ease-slap: cubic-bezier(0.3, 1.6, 0.5, 1);   /* sticker slapped on: overshoot */
+  --ease-peel: cubic-bezier(0.6, 0, 0.8, 0.4);   /* peeling off: accelerate */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur: 240ms;
+  --dur-slow: 420ms;
+}

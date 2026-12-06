@@ -1,0 +1,20 @@
+export default {
+  id: 'stack-tower',
+  name: 'Stack Tower',
+  tagline: 'Tap to drop. Stack it high. Miss and it all comes down.',
+  color: 'tang',
+  shape: 'rect',
+  order: 120,
+  players: { min: 1, max: 1 },
+  needsNames: false,
+  modes: ['local'],
+  shelves: ['solo'],
+  rules: [
+    'A slab slides back and forth above the tower. Tap anywhere to drop it.',
+    'Whatever hangs over the edge is sliced off and falls, so the next slab gets smaller.',
+    'Land one dead centre for a PERFECT. A streak of perfects grows the slab back.',
+    'Miss the tower completely and the run is over. Beat your best height.',
+  ],
+  sfx: ['block', 'correct', 'wrong', 'win', 'tap'],
+  load: () => import('./game.js'),
+};

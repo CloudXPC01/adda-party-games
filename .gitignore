@@ -1,0 +1,27 @@
+# dependencies and builds
+node_modules/
+dist/
+dev-dist/
+.firebase/
+*.log
+
+# private config (your own Firebase project)
+.env
+.env.*
+!.env.example
+.firebaserc
+
+# local notes and tooling
+.handoffs/
+HANDOFF-*.md
+directions/
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# sound effects of unknown licence (kept locally and on the live site, not published)
+public/sfx/*.mp3
+!public/sfx/buzzer.mp3
+!public/sfx/puck.mp3
+!public/sfx/join.mp3

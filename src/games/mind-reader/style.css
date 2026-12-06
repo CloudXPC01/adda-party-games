@@ -1,0 +1,68 @@
+/* Mind Reader. Prefix: mr- */
+.mr-center { flex: 1; display: flex; align-items: center; justify-content: center; }
+.mr-scroll {
+  flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 6px; margin: 0 -6px;
+  overscroll-behavior: contain;
+}
+.mr-banner { font-size: var(--t-xl); text-align: center; overflow-wrap: break-word; }
+.mr-note { font-weight: 700; font-size: var(--t-sm); line-height: 1.4; overflow-wrap: break-word; }
+.mr-tip { font-weight: 700; font-size: var(--t-sm); padding: 12px 14px; }
+.mr-members { font-size: var(--t-md); overflow-wrap: break-word; }
+
+/* dial */
+.mr-dialwrap { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.mr-svg {
+  width: 100%; height: auto; aspect-ratio: 300 / 172;
+  filter: drop-shadow(0 3px 0 rgba(60, 35, 10, .35)) drop-shadow(0 10px 8px rgba(60, 35, 10, .3));
+  overflow: visible;
+}
+.mr-svg.mr-live { touch-action: none; cursor: grab; }
+.mr-disc { fill: var(--paper); stroke: var(--white); stroke-width: 8; stroke-linejoin: round; }
+.mr-ticks line { stroke: var(--ink); stroke-opacity: .55; stroke-width: 2; stroke-linecap: round; }
+.mr-zone path { stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.mr-zone text { font-family: var(--f-print); font-size: 13px; fill: var(--ink); }
+.mr-zone.mr-pop { transform-box: view-box; transform-origin: 150px 152px; animation: mr-pop 520ms var(--ease-slap) both; }
+@keyframes mr-pop { from { transform: scale(.3); opacity: 0; } }
+.mr-needle line { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.mr-needle circle { stroke: var(--ink); stroke-width: 3.5; }
+.mr-needle--ghost line { stroke-width: 3.5; }
+.mr-pivot { fill: var(--ink); stroke: var(--white); stroke-width: 3; }
+.mr-svg:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 4px; border-radius: 12px; }
+
+.mr-ends { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mr-end { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; min-width: 0; border-width: 3px; border-radius: 14px; font-size: var(--t-md); overflow-wrap: break-word; text-align: center; }
+.mr-end .label { opacity: .6; }
+.mr-end .print { line-height: 1.1; }
+
+/* score + results */
+.mr-strip { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.mr-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-width: 3px; border-radius: 14px; }
+.mr-chip .print { font-size: var(--t-lg); }
+.mr-results { display: flex; flex-direction: column; gap: 8px; }
+.mr-res { display: flex; align-items: center; gap: 10px; background: var(--paper); border-radius: 12px; padding: 6px 12px; box-shadow: 0 2px 0 rgba(60, 35, 10, .25); min-height: 48px; flex-wrap: wrap; }
+.mr-res .marker { flex: 1 1 80px; min-width: 0; overflow-wrap: break-word; }
+.mr-pts { padding: 4px 12px; border-width: 3px; border-radius: 12px; font-size: var(--t-lg); animation: slap var(--dur-slow) var(--ease-slap) 500ms both; }
+.mr-team { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; border-radius: 18px; }
+.mr-team .print { font-size: var(--t-xl); }
+.mr-head { padding: 18px 16px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+.mr-winner { font-size: var(--t-2xl); overflow-wrap: break-word; }
+.mr-finals { display: flex; flex-direction: column; gap: 8px; }
+.mr-final { display: flex; align-items: center; gap: 10px; background: var(--paper); border-radius: 12px; padding: 10px 12px; box-shadow: 0 2px 0 rgba(60, 35, 10, .25); }
+.mr-final .mr-name, .mr-final .mr-members { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.mr-final .print:first-child { flex: none; }
+.mr-final .print:last-child { margin-left: auto; font-size: var(--t-xl); }
+.mr-final--win { background: var(--sun); }
+
+/* own-phone mode */
+.mr-play { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.mr-wait { padding: 18px 22px; }
+.mr-watch { text-align: center; }
+.mr-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.mr-actions { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.mr-next { text-align: center; }
+.mr-clue { padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; }
+.mr-clue__text { font-family: var(--f-print); font-size: var(--t-xl); line-height: 1.15; overflow-wrap: break-word; margin: 0; }
+.mr-clue-form { display: flex; flex-direction: column; gap: 8px; }
+.mr-input { width: 100%; min-height: 48px; }

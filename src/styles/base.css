@@ -1,0 +1,57 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--kraft);
+  color: var(--ink);
+  font-family: var(--f-read);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+body {
+  /* kraft board: fibres + specks. Static, cheap, no images. */
+  background-color: var(--kraft);
+  background-image:
+    radial-gradient(rgba(70, 40, 10, 0.16) 1px, transparent 1.4px),
+    radial-gradient(rgba(255, 240, 215, 0.2) 1px, transparent 1.6px),
+    repeating-linear-gradient(97deg, rgba(90, 55, 20, 0.05) 0 2px, transparent 2px 7px);
+  background-size: 9px 9px, 13px 13px, auto;
+  background-position: 0 0, 4px 6px, 0 0;
+  background-attachment: fixed;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+input, textarea, select { font: inherit; color: inherit; -webkit-user-select: text; user-select: text; }
+/* iOS zooms on focus under 16px */
+input, textarea, select { font-size: max(16px, 1em); }
+img, svg, canvas { display: block; max-width: 100%; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
+p { text-wrap: pretty; }
+
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 8px; }
+
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}

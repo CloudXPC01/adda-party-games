@@ -1,0 +1,56 @@
+/* Imposter. Prefix: im- */
+.im-center { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.im-scroll {
+  flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 6px; margin: 0 -6px;
+  overscroll-behavior: contain;
+}
+.im-msg { font-size: var(--t-xl); text-align: center; }
+.im-banner { font-size: var(--t-xl); text-align: center; overflow-wrap: break-word; }
+.im-note { font-weight: 700; font-size: var(--t-sm); line-height: 1.4; overflow-wrap: break-word; }
+.im-wait { text-align: center; }
+
+/* secret card */
+.im-card { padding: 20px 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; border-radius: 18px; }
+.im-card.paper { border-radius: 14px; }
+.im-word { font-size: clamp(1.7rem, 9vw, 2.75rem); line-height: 1.02; overflow-wrap: break-word; text-wrap: balance; }
+.im-cat { display: flex; justify-content: center; max-width: 100%; }
+.im-cat .tape { max-width: 100%; overflow-wrap: break-word; }
+.im-stack { display: flex; flex-direction: column; }
+.im-cover { min-height: 190px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; font-size: var(--t-xl); }
+.im-cover small { font-weight: 700; font-size: var(--t-xs); }
+
+/* talk */
+.im-timer { align-self: center; padding: 10px 28px; font-size: clamp(2.6rem, 16vw, 4.2rem); line-height: 1; transition: background-color .2s; }
+.im-timer--sm { font-size: clamp(1.8rem, 10vw, 2.6rem); padding: 6px 20px; }
+.im-timer.im-hot { background: var(--pink); }
+.im-order { display: flex; flex-wrap: wrap; gap: 10px; }
+.im-turn { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; max-width: 100%; border-radius: 14px; border-width: 3px; font-size: var(--t-md); overflow-wrap: break-word; }
+.im-turn small { font-weight: 800; font-size: var(--t-xs); text-transform: uppercase; }
+
+/* vote */
+.im-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.im-pick { min-height: 56px; padding: 8px 10px; display: flex; align-items: center; gap: 8px; border-radius: 16px; text-align: left; font-size: var(--t-md); min-width: 0; }
+.im-pick .marker { min-width: 0; overflow-wrap: break-word; }
+
+/* guess */
+.im-guess { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.im-opts { display: flex; flex-wrap: wrap; gap: 10px; }
+.im-opt { max-width: 100%; text-align: left; overflow-wrap: break-word; font-size: var(--t-md); }
+
+/* result */
+.im-head { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; text-align: center; }
+.im-headline { font-size: var(--t-2xl); overflow-wrap: break-word; }
+.im-head p { font-weight: 700; font-size: var(--t-sm); overflow-wrap: break-word; }
+.im-wordcard { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 14px; }
+.im-flips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.im-flip { display: grid; min-width: 0; }
+.im-flip > * { grid-area: 1 / 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 8px; border-radius: 14px; border-width: 3px; min-height: 52px; flex-wrap: wrap; }
+.im-flip .pill { margin-left: auto; }
+.im-fname { font-family: var(--f-hand); font-size: var(--t-md); line-height: 1.1; min-width: 0; flex: 1 1 60%; overflow-wrap: break-word; } /* the pill drops to its own line before a name splits */
+.im-over { animation: peel 300ms var(--ease-peel) forwards; pointer-events: none; z-index: 1; }
+.im-tally { display: flex; flex-direction: column; gap: 8px; }
+.im-trow { display: flex; align-items: center; gap: 8px; background: var(--paper); border-radius: 12px; padding: 6px 10px; box-shadow: 0 2px 0 rgba(60, 35, 10, .25); }
+.im-dots { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; justify-content: flex-end; }
+.im-dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--pink); border: 2px solid var(--white); box-shadow: 0 1px 0 rgba(60, 35, 10, .35); animation-fill-mode: both; }

@@ -1,0 +1,34 @@
+.fp-pad {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  border-radius: 22px;
+  border: 3px dashed rgba(58, 37, 15, 0.35);
+  touch-action: none;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.fp-hint { text-align: center; color: var(--kraft-ink); display: flex; flex-direction: column; gap: 6px; padding: 16px; pointer-events: none; }
+.fp-hint .marker { font-size: var(--t-xl); }
+.fp-hint p { font-weight: 700; }
+.fp-dot {
+  --r: 0deg;
+  position: absolute;
+  width: 92px; height: 92px;
+  margin: -46px 0 0 -46px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 5px solid var(--white);
+  box-shadow: var(--shadow-stuck);
+  display: grid; place-items: center;
+  font-family: var(--f-print); font-size: 34px; color: var(--ink);
+  pointer-events: none;
+}
+.fp-spin .fp-dot { animation: fp-wobble 0.18s ease-in-out infinite alternate; }
+@keyframes fp-wobble { from { transform: scale(0.92) rotate(-8deg); } to { transform: scale(1.08) rotate(8deg); } }
+.fp-win { animation: fp-win 700ms var(--ease-slap) forwards; z-index: 2; }
+@keyframes fp-win { to { transform: scale(1.7); box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.5), var(--shadow-stuck); } }
+.fp-team-a { --c: var(--pink) !important; background: var(--pink); }
+.fp-team-b { --c: var(--sky) !important; background: var(--sky); }
+.fp-num { animation: slap 300ms var(--ease-slap); }

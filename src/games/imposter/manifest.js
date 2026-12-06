@@ -1,0 +1,26 @@
+export default {
+  id: 'imposter',
+  name: 'Imposter',
+  tagline: 'Everyone knows the word. Except one of you.',
+  color: 'lilac',
+  shape: 'rect',
+  order: 50,
+  players: { min: 3, max: 12 },
+  needsNames: true,
+  modes: ['local', 'online'],
+  shelves: ['party'],
+  rules: [
+    'Everyone secretly sees the same word. The imposter only sees "You\'re the imposter".',
+    'Go round the circle and say one word each that hints at the secret word. Not too obvious, not too random.',
+    'Talk it out until the timer ends, then vote for who you think is faking it.',
+    'Catch the imposter and they get one guess at the word. Guess right and they steal the win.',
+    'With 2 imposters (6+ players), voting out either one counts as a catch.',
+  ],
+  options: [
+    { id: 'hint', label: 'Imposter sees the category', default: true, choices: [{ value: true, label: 'Yes, a hint' }, { value: false, label: 'No, hard mode' }] },
+    { id: 'imposters', label: 'Imposters', default: 1, choices: [{ value: 1, label: '1' }, { value: 2, label: '2 (needs 6+)' }], hint: 'With fewer than 6 players you get 1 imposter.' },
+    { id: 'minutes', label: 'Talking time', default: 3, choices: [{ value: 2, label: '2 min' }, { value: 3, label: '3 min' }, { value: 5, label: '5 min' }] },
+  ],
+  sfx: ['flip', 'pop', 'peel', 'correct', 'wrong', 'tick', 'buzzer', 'sticker'],
+  load: () => import('./game.js'),
+};

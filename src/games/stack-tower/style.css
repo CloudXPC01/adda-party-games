@@ -1,0 +1,39 @@
+.st-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  border: 4px solid var(--white);
+  border-radius: 24px;
+  box-shadow: var(--shadow-stuck);
+  overflow: hidden;
+  background: #c49a6c;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.st-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.st-hud {
+  position: absolute; left: 0; right: 0; top: 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  pointer-events: none;
+}
+.st-score { --r: -2deg; min-width: 72px; padding: 6px 18px; font-size: var(--t-2xl); line-height: 1.05; text-align: center; }
+.st-score--pop { animation: slap 300ms var(--ease-slap); }
+.st-combo { --r: 2deg; padding: 6px 14px; font-size: var(--t-lg); text-align: center; }
+.st-combo--show { animation: slap 360ms var(--ease-slap) both; }
+.st-hint {
+  position: absolute; left: 0; right: 0; bottom: 18px;
+  display: grid; place-items: center; pointer-events: none; padding: 0 16px; text-align: center;
+  color: var(--kraft-ink); font-size: var(--t-lg);
+}
+.st-over {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  background: linear-gradient(to top, rgba(58, 37, 15, 0.55), rgba(58, 37, 15, 0));
+}
+.st-over__card { width: min(100%, 320px); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 14px 16px; }
+.st-over__card .print { font-size: var(--t-2xl); }
+.st-over__row { display: flex; gap: 12px; width: min(100%, 320px); }
+.st-over__row > * { flex: 1; min-width: 0; }
+.st-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; }
